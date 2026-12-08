@@ -792,7 +792,10 @@ export function updateMatch(state, dt) {
       }
       break;
     case 'halftime':
-      if (state.input.confirm) {
+      // Half-time waits for the player — but never forever: after 15 s the
+      // second half kicks off on its own, so a walk-away never soft-locks.
+      state.phaseTimer += dt;
+      if (state.input.confirm || state.phaseTimer > 15) {
         state.input.confirm = false;
         startSecondHalf(state);
       }

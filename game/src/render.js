@@ -677,10 +677,11 @@ export function render(ctx, state, view, t) {
   }
 
   if (state.phase === 'halftime' && view.screen === 'game') {
+    const countdown = Math.max(0, Math.ceil(15 - state.phaseTimer));
     centerPanel(ctx, 340, 250, 600, 260, 'HALF-TIME', [
       `SENJA FC  ${state.score.home}  –  ${state.score.away}  PELITA FC`,
       'Fresh legs are on: two substitutions made.',
-      'Press ENTER for the second half.',
+      `Press ENTER for the second half — or wait ${countdown}s.`,
     ]);
   }
 
